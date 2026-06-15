@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clinic Management</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <header>
+        <h1>Clinic Management</h1>
+        <p>Manage clinics, users, and services from a single page.</p>
+    </header>
+
+    <main>
+        <div id="message-area" class="message-area"></div>
+        <section class="panel">
+            <h2>Clinic Management</h2>
+            <form id="clinic-form">
+                <div class="field"><label for="clinic-name">Name</label><input id="clinic-name" name="clinic_name" required /></div>
+                <div class="field"><label for="clinic-address">Address</label><input id="clinic-address" name="address" required /></div>
+                <div class="field"><label for="clinic-district">District</label><input id="clinic-district" name="district" required /></div>
+                <div class="field"><label for="clinic-phone">Phone</label><input id="clinic-phone" name="phone_number" required /></div>
+                <button type="submit">Add Clinic</button>
+            </form>
+
+            <div class="divider"></div>
+
+            <form id="search-form">
+                <h3>Search Clinics</h3>
+                <div class="field"><label for="search-district">District</label><input id="search-district" name="district" /></div>
+                <div class="button-row">
+                    <button type="submit">Search</button>
+                    <button type="button" id="refresh-clinics">Refresh All</button>
+                </div>
+            </form>
+
+            <div class="divider"></div>
+
+            <form id="get-clinic-form" class="compact-form">
+                <h3>Get Clinic</h3>
+                <div class="field"><label for="clinic-id">Clinic ID</label><input id="clinic-id" name="id" type="number" required /></div>
+                <button type="submit">Get Clinic by ID</button>
+            </form>
+
+            <form id="update-clinic-form" class="compact-form">
+                <h3>Update Clinic</h3>
+                <div class="field"><label for="update-clinic-id">Clinic ID</label><input id="update-clinic-id" name="id" type="number" required /></div>
+                <div class="field"><label for="update-clinic-name">Name</label><input id="update-clinic-name" name="clinic_name" /></div>
+                <div class="field"><label for="update-clinic-address">Address</label><input id="update-clinic-address" name="address" /></div>
+                <div class="field"><label for="update-clinic-district">District</label><input id="update-clinic-district" name="district" /></div>
+                <div class="field"><label for="update-clinic-phone">Phone</label><input id="update-clinic-phone" name="phone_number" /></div>
+                <button type="submit">Update Clinic</button>
+            </form>
+
+            <form id="delete-clinic-form" class="compact-form">
+                <h3>Delete Clinic</h3>
+                <div class="field"><label for="delete-clinic-id">Clinic ID</label><input id="delete-clinic-id" name="id" type="number" required /></div>
+                <button type="submit">Delete Clinic</button>
+            </form>
+
+            <div class="divider"></div>
+
+            <h3>Clinics</h3>
+            <div id="clinics-list" class="list"></div>
+        </section>
+
+        <section class="panel">
+            <h2>Users</h2>
+                <form id="user-form">
+                    <div class="field"><label for="user-name">Username</label><input id="user-name" name="username" required /></div>
+                    <div class="field"><label for="user-email">Email</label><input id="user-email" name="email" required type="email" /></div>
+                    <div class="field"><label for="user-password">Password</label><input id="user-password" name="password" required type="password" /></div>
+                    <button type="submit">Add User</button>
+                </form>
+                <button type="button" id="refresh-users">Refresh Users</button>
+                <div class="divider"></div>
+                <div id="users-list" class="list"></div>
+        </section>
+
+        <section class="panel">
+            <h2>Services</h2>
+            <form id="service-form">
+                <div class="field"><label for="service-name">Service</label><input id="service-name" name="service_name" required /></div>
+                <div class="field"><label for="service-desc">Description</label><input id="service-desc" name="description" required /></div>
+                <div class="field"><label for="service-clinic">Clinic ID</label><input id="service-clinic" name="clinic_id" required type="number" /></div>
+                <button type="submit">Add Service</button>
+            </form>
+            <button type="button" id="refresh-services">Refresh Services</button>
+            <div class="divider"></div>
+            <div id="services-list" class="list"></div>
+        </section>
+
+    
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
